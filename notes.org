@@ -1,0 +1,93 @@
+#+TITLE: Notes
+
+* Overview
+
+* Main
+** Interactive Startup Order:
+> $EMACSDIR/early-init.el
+     - add BLOODSRC to load-path
+     - Load blood utils and defs
+     - handle CLI args, possibly set to noninteractive
+     - activate debug if DEBUG true or --debug-init-file
+     - setup terminal, avoiding window system
+     - set general performance settings
+     - load blood packages
+   - hook: `before-init-hook'
+> USER_DIR/init.el
+     - expand any blood! calls, defining profiles
+     - add calls to after-init-hook based on the passed in cli command
+       > if sync:
+         - add blood-bootstrap-h
+         - add blood-sync-h
+         - add blood--setup-default-h
+         - add blood-sync--complete-h
+         - if interactive, activate evil
+       > if run:
+         - add blood-bootstrap-h
+         - add blood--setup-default-h
+         - add blood-profile-start-h
+         - add blood-native-setup-h
+         - add blood-modules--init-packages-h
+         - add blood-modules--config-packages-h
+         - if blood--trace-memory: add blood-trace--memory-report-h
+         - add blood-defer--start-h
+> hook: `after-init-hook'
+     - bootstraps the package manager (ie: straight)
+     - finds modules
+     - installs or activates modules
+> hook: `emacs-startup-hook'
+> hook: `tty-setup-hook'
+> hook: `window-setup-hook'
+
+**  CLI calls:
+ 1: bootstrap -> install -> compile (--target=, --profile=)
+ 3: report
+ 4: run  --debug --stepped --timed --memory
+ 5: quick run (minimal)
+ 6: stub-module
+
+ Dependencies:
+ Straight.
+ Git.
+
+**  Module todos:
+- performance module: gcmh-mode
+- keybind core
+
+
+* Modules
+:general defaults
+:ui keybinds
+:ui visual
+:ui ivy
+:ui hydra
+:ui ibuffer
+:ui minibuffer
+:ui popup
+
+:editor evil
+:editor buffer-nav
+:editor window-nav
+:editor folding
+:editor undo
+:editor text
+
+:dsl-modes
+:typed-modes
+:untyped-modes
+:text-modes
+:data-modes
+
+:ide version-control
+:ide lookup
+:ide snippets
+:ide workspaces
+:ide company
+:ide debugger
+
+:files dired
+:files pdfs
+
+
+
+* Links
